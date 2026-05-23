@@ -1,0 +1,77 @@
+# MiMo Derivium - Sample Alert Configuration
+
+alerts:
+  funding_arbitrage:
+    enabled: true
+    min_apy: 25.0
+    min_rate_bps: 10.0
+    symbols:
+      - BTC
+      - ETH
+      - SOL
+    notify_via:
+      - telegram
+      - webhook
+
+  liquidation_cascade:
+    enabled: true
+    severity_threshold: medium
+    price_distance_pct: 10.0
+    cascade_volume_ratio: 0.05
+    symbols:
+      - BTC
+      - ETH
+    notify_via:
+      - telegram
+
+  options_flow:
+    enabled: true
+    volume_threshold_multiplier: 3.0
+    min_usd_value: 500000
+    track_sweeps: true
+    track_blocks: true
+    symbols:
+      - BTC
+      - ETH
+    notify_via:
+      - telegram
+      - webhook
+
+  whale_activity:
+    enabled: true
+    min_usd_value: 1000000
+    track_exchange_deposits: true
+    track_exchange_withdrawals: true
+    accumulation_alert_threshold: 5
+    notify_via:
+      - telegram
+
+  basis_trade:
+    enabled: true
+    min_annual_yield: 15.0
+    max_risk_score: 0.5
+    exchanges:
+      - binance
+      - okx
+      - deribit
+    notify_via:
+      - webhook
+
+webhooks:
+  discord:
+    url: ""
+    username: "MiMo Derivium"
+  slack:
+    url: ""
+
+telegram:
+  bot_token: ""
+  chat_id: ""
+  parse_mode: "Markdown"
+
+schedule:
+  scan_interval_seconds: 60
+  funding_check_interval: 300
+  liquidation_check_interval: 120
+  options_flow_interval: 30
+  whale_track_interval: 300

@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  derivium:
+    build: .
+    container_name: mimo-derivium
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    networks:
+      - derivium-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: derivium-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - derivium-net
+    command: redis-server --appendonly yes
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: derivium-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=derivium
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - derivium-net
+
+volumes:
+  redis-data:
+  grafana-data:
+
+networks:
+  derivium-net:
+    driver: bridge
